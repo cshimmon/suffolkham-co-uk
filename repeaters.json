@@ -24,8 +24,8 @@
     },
     {
       "callsign": "GB3IH",
-      "status": "warn",
-      "statusLabel": "Updated",
+      "status": "live",
+      "statusLabel": "On Air",
       "mode": "70cm · FM",
       "band": "70cm",
       "type": "FM",
@@ -40,8 +40,8 @@
         { "label": "Output", "value": "433.100 MHz" },
         { "label": "CTCSS",  "value": "110.9 Hz" }
       ],
-      "note": "New hardware install attempted April 2026. Interference investigation ongoing near hospital site.",
-      "noteType": "info"
+      "note": null,
+      "noteType": null
     },
     {
       "callsign": "GB7AL",
@@ -62,8 +62,8 @@
         { "label": "CC",      "value": "2" },
         { "label": "Network", "value": "DV Scotland Phoenix" }
       ],
-      "note": null,
-      "noteType": null
+      "note": "Connection to DV Scotland Phoenix restored 23 Nov 2026. When GB7MK returns, TGs 9/2 and 840/2 will be linked between both repeaters.",
+      "noteType": "info"
     },
     {
       "callsign": "GB7MK",
