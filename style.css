@@ -258,6 +258,15 @@ main { max-width:1060px; margin:0 auto; padding:0 2rem 5rem; }
 .net-card-broadcast .net-card-header { background:transparent; }
 .net-broadcast-badge { background:var(--amber-dim); color:var(--amber); border-color:var(--amber-bd); }
 
+/* ── QUICK REPEATER REFERENCE ── */
+.qr-row { display:flex; align-items:center; gap:10px 14px; padding:9px 0; border-bottom:1px solid var(--border); flex-wrap:wrap; }
+.qr-call { font-family:var(--mono); font-size:14px; font-weight:600; color:var(--cyan); text-decoration:none; min-width:70px; }
+.qr-call:hover { text-decoration:underline; }
+.qr-freq { font-family:var(--mono); font-size:14px; font-weight:500; color:var(--text); min-width:100px; }
+.qr-band { font-family:var(--mono); font-size:11px; color:var(--faint); letter-spacing:0.06em; white-space:nowrap; }
+.qr-ctcss { font-family:var(--mono); font-size:11px; color:var(--faint); white-space:nowrap; }
+.qr-loc { font-size:13px; color:var(--muted); flex:1; min-width:0; }
+
 /* ── QUICK FIND TILES ── */
 .quick-find-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
 .qf-tile { background:var(--bg2); border:1.5px solid var(--border); border-radius:14px; padding:1.5rem 1.25rem; text-decoration:none; color:var(--text); display:flex; flex-direction:column; gap:10px; transition:border-color 0.2s,box-shadow 0.2s,transform 0.15s; min-height:130px; }
