@@ -169,7 +169,7 @@ main { max-width:1060px; margin:0 auto; padding:0 2rem 5rem; }
 .btn-ghost:hover { background:var(--bg3); }
 .btn-purple { background:var(--purple-dim); color:var(--purple); border:1px solid var(--purple-bd); }
 .btn-purple:hover { background:rgba(167,139,250,0.2); }
-.btn-sm { padding:7px 14px; font-size:13px; }
+.btn-sm { padding:7px 14px; font-size:13px; min-height:36px; }
 
 /* ── GRIDS ── */
 .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
