@@ -391,4 +391,9 @@ footer { border-top:1px solid var(--border); padding:2.5rem 2rem; }
   .qf-icon { width:36px; height:36px; font-size:18px; }
   .qf-label { font-size:0.9rem; }
   .qf-desc { font-size:0.78rem; }
+  .qr-row { flex-wrap:nowrap; padding:10px 0; gap:6px 10px; align-items:center; }
+  .qr-band, .qr-ctcss { display:none; }
+  .qr-call { min-width:52px; font-size:13px; }
+  .qr-freq { flex:1; min-width:0; font-size:13px; }
+  .qr-loc { flex-shrink:0; font-size:12px; max-width:130px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:right; }
 }
