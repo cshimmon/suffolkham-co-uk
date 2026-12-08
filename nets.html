@@ -1,10 +1,11 @@
 
 <!DOCTYPE html>
 <!-- Site by M9XCN -->
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="max-snippet:-1">
 <title>Local Amateur Radio Nets – Suffolk | SuffolkHam</title>
 <meta name="description" content="Regular amateur radio nets in Suffolk and East Anglia. FDARS Wednesday net on GB3PO, Sunday simplex net, East Suffolk 4m net, and the REF079C D-STAR net.">
 <meta name="keywords" content="amateur radio nets Suffolk, FDARS net, GB3PO net, D-STAR net Suffolk, REF079C, East Suffolk radio net, amateur radio Ipswich">
@@ -13,6 +14,11 @@
 <meta property="og:image" content="https://suffolkham.co.uk/social-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="600">
+<meta property="og:url" content="https://suffolkham.co.uk/nets">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Local Amateur Radio Nets – Suffolk | SuffolkHam">
+<meta name="twitter:description" content="Regular amateur radio nets in Suffolk including FDARS nets on GB3PO and the local D-STAR net on REF079C.">
+<meta name="twitter:image" content="https://suffolkham.co.uk/social-card.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -23,17 +29,84 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Felixstowe and District Amateur Radio Society",
-  "alternateName": "FDARS",
-  "url": "https://www.fdars.co.uk",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Suffolk Aviation Heritage Museum, Foxhall Road",
-    "addressLocality": "Ipswich",
-    "postalCode": "IP3 8JU",
-    "addressCountry": "GB"
-  }
+  "@type": "ItemList",
+  "name": "Amateur Radio Nets in Suffolk and East Anglia",
+  "description": "Scheduled weekly amateur radio nets in Suffolk and East Anglia on FM repeaters and simplex frequencies.",
+  "url": "https://suffolkham.co.uk/nets",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "Event",
+        "name": "FDARS Wednesday Evening Net",
+        "description": "Weekly net on GB3PO (145.650 MHz output, 145.050 MHz input, CTCSS 110.9 Hz). Every Wednesday at 19:30. All licensed operators welcome.",
+        "organizer": {"@type": "Organization", "name": "Felixstowe and District Amateur Radio Society", "url": "https://www.fdars.co.uk"},
+        "location": {"@type": "VirtualLocation", "name": "GB3PO repeater, Ipswich — 145.650 MHz output, 145.050 MHz input, CTCSS 110.9 Hz"},
+        "eventSchedule": {"@type": "Schedule", "byDay": "https://schema.org/Wednesday", "startTime": "19:30", "repeatFrequency": "P1W"}
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "Event",
+        "name": "GB2RS News Broadcast",
+        "description": "Weekly RSGB news broadcast on 145.525 MHz FM simplex. Every Sunday at 09:30. No licence required to receive.",
+        "organizer": {"@type": "Organization", "name": "Radio Society of Great Britain", "url": "https://rsgb.org"},
+        "location": {"@type": "VirtualLocation", "name": "145.525 MHz FM simplex"},
+        "eventSchedule": {"@type": "Schedule", "byDay": "https://schema.org/Sunday", "startTime": "09:30", "repeatFrequency": "P1W"}
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "Event",
+        "name": "FDARS Sunday Morning Net",
+        "description": "Informal Sunday morning simplex net run as part of FDARS activity. Every Sunday at 10:00 on 145.400 MHz FM simplex.",
+        "organizer": {"@type": "Organization", "name": "Felixstowe and District Amateur Radio Society", "url": "https://www.fdars.co.uk"},
+        "location": {"@type": "VirtualLocation", "name": "145.400 MHz FM simplex"},
+        "eventSchedule": {"@type": "Schedule", "byDay": "https://schema.org/Sunday", "startTime": "10:00", "repeatFrequency": "P1W"}
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "Event",
+        "name": "Martello Tower Group Sunday Evening Net",
+        "description": "Weekly net via GB3CE repeater. Every Sunday at 20:00. All licensed operators welcome.",
+        "organizer": {"@type": "Organization", "name": "Martello Tower Group", "url": "https://martellotowergroup.com"},
+        "location": {"@type": "VirtualLocation", "name": "GB3CE repeater"},
+        "eventSchedule": {"@type": "Schedule", "byDay": "https://schema.org/Sunday", "startTime": "20:00", "repeatFrequency": "P1W"}
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+        "@type": "Event",
+        "name": "Martello Tower Group Monday Evening Net",
+        "description": "Weekly net via GB3CL repeater. Every Monday at 20:00. All licensed operators welcome.",
+        "organizer": {"@type": "Organization", "name": "Martello Tower Group", "url": "https://martellotowergroup.com"},
+        "location": {"@type": "VirtualLocation", "name": "GB3CL repeater"},
+        "eventSchedule": {"@type": "Schedule", "byDay": "https://schema.org/Monday", "startTime": "20:00", "repeatFrequency": "P1W"}
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "item": {
+        "@type": "Event",
+        "name": "BSEARS Big Net (Saturday)",
+        "description": "Weekly Saturday morning net via GB3EA repeater. Every Saturday at 09:30.",
+        "organizer": {"@type": "Organization", "name": "BSEARS", "url": "https://www.bsears.co.uk/"},
+        "location": {"@type": "VirtualLocation", "name": "GB3EA repeater"},
+        "eventSchedule": {"@type": "Schedule", "byDay": "https://schema.org/Saturday", "startTime": "09:30", "repeatFrequency": "P1W"}
+      }
+    }
+  ]
 }
 </script>
 <style>

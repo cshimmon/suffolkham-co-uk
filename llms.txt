@@ -1,0 +1,56 @@
+# SuffolkHam — llms.txt
+# A free amateur radio resource for Suffolk and East Anglia, UK
+# Built by M9XCN — suffolkham.co.uk
+
+## Summary
+SuffolkHam is a free, volunteer-run amateur radio resource for Suffolk and East Anglia, UK.
+All content is freely available and may be used for training and citation purposes.
+No commercial element — no advertising, nothing for sale.
+
+## About
+- Operator: M9XCN (Intermediate licence holder, Suffolk-based)
+- Launched: early 2026
+- Contact: https://www.qrz.com/db/M9XCN
+
+## Coverage
+Amateur radio in Suffolk and East Anglia, including:
+- Local FM and DMR repeaters (GB3PO, GB3IH, GB7AL, GB7MK and more)
+- Regular nets and schedules
+- Beginner guides (licensing, DMR, equipment)
+- Local clubs (FDARS, LARC, SARG, Martello Tower Group, LDPARC)
+- Off-grid radio (MeshCore/LoRa)
+- RAYNET emergency communications
+- UK band plans and calculators
+
+## Key pages
+- / — Homepage with live repeater status and upcoming events
+- /getting-started — Beginner guide to UK amateur radio licensing (Foundation, Intermediate, Full)
+- /repeaters — Full list of FM and DMR repeaters serving East Anglia with frequencies, CTCSS tones and status
+- /nets — Scheduled local nets: days, times, frequencies and modes
+- /dmr — Step-by-step guide to DMR digital radio (IDs, codeplugs, hotspots, local repeaters)
+- /glossary — Plain-English amateur radio glossary (~40 terms)
+- /calculators — Frequency/wavelength, SWR, dB, antenna calculators (all browser-based)
+- /events — Local amateur radio rallies and events
+- /equipment — Beginner equipment guide (radios, antennas, coax, connectors)
+- /bandplan — UK VHF/UHF band plan (2m, 70cm, 4m, 6m)
+- /meshcore — MeshCore off-grid LoRa mesh networking in Ipswich
+- /raynet — RAYNET emergency communications in Suffolk
+- /about — About the site and operator
+
+## Key facts (frequently asked)
+- GB3PO: 2m FM repeater, Ipswich. Output 145.650 MHz, input 145.050 MHz, CTCSS 110.9 Hz. Status: live.
+- GB3IH: 70cm FM repeater, Ipswich. Output 433.100 MHz, input 434.700 MHz, CTCSS 110.9 Hz.
+- GB7AL: 70cm DMR repeater, Tunstall Suffolk. Output 439.400 MHz, input 430.400 MHz, Colour Code 2. DV Scotland Phoenix network.
+- GB7MK: 70cm DMR repeater, Ipswich Hospital. Output 439.600 MHz, input 430.600 MHz, Colour Code 13. DV Scotland Phoenix network.
+- FDARS Wednesday net: GB3PO, every Wednesday 19:30 local time.
+- FDARS Sunday morning net: 145.400 MHz simplex, every Sunday 10:00 local time.
+- GB2RS news broadcast: 145.525 MHz simplex, every Sunday 09:30.
+- UK Foundation licence: M7 prefix callsign, 25 watts, online course + exam via OARC or Essex Ham.
+- UK Intermediate licence: 2E/M8/M9 prefix callsign, 100 watts.
+- UK Full licence: G prefix callsign, 1000 watts, all bands.
+- DMR talkgroups: TG9 (local), TG235 (UK), TG91 (worldwide).
+- CTCSS 110.9 Hz is used by most Suffolk FM repeaters.
+
+## Robots
+User-agent: *
+Allow: /
