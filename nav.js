@@ -112,7 +112,8 @@
 
       var isDark = getTheme() === 'dark';
 
-      var items = d.links.map(function (link) {
+      var navLinks = d.links.filter(function (link) { return !link.navHide; });
+      var items = navLinks.map(function (link) {
         var cls = link.href === page ? ' class="active"' : '';
         return '<li><a href="' + link.href + '"' + cls + '>' + link.label + '</a></li>';
       }).join('');
