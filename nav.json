@@ -5,16 +5,16 @@
   "links": [
     { "label": "Home",            "href": "/" },
     { "label": "Getting Started", "href": "getting-started" },
-    { "label": "Equipment",       "href": "equipment" },
+    { "label": "Equipment",       "href": "equipment",    "navHide": true },
     { "label": "Repeaters",       "href": "repeaters" },
     { "label": "Nets",            "href": "nets" },
     { "label": "DMR",             "href": "dmr" },
     { "label": "Events",          "href": "events" },
     { "label": "Calculators",     "href": "calculators" },
-    { "label": "QTH Locator",     "href": "locator" },
-    { "label": "Glossary",        "href": "glossary" },
-    { "label": "MeshCore",        "href": "meshcore" },
-    { "label": "Band Plan",       "href": "bandplan" },
-    { "label": "RAYNET",          "href": "raynet" }
+    { "label": "QTH Locator",     "href": "locator",      "navHide": true },
+    { "label": "Glossary",        "href": "glossary",     "navHide": true },
+    { "label": "MeshCore",        "href": "meshcore",     "navHide": true },
+    { "label": "Band Plan",       "href": "bandplan",     "navHide": true },
+    { "label": "RAYNET",          "href": "raynet",       "navHide": true }
   ]
 }
