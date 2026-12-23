@@ -18,7 +18,10 @@ jobs:
       - name: Fetch pages
         run: |
           curl -s --max-time 10 http://dvsph-b.dvsph.net/ipsc/_monitor.html -o /tmp/monitor.html
-          echo "monitor: $(wc -c < /tmp/monitor.html) bytes"
+          curl -s --max-time 10 http://dvsph-b.dvsph.net/ipsc/_status.html  -o /tmp/status.html
+          echo "monitor: $(wc -c < /tmp/monitor.html) bytes  status: $(wc -c < /tmp/status.html) bytes"
+          echo "--- status.html first 3000 chars ---"
+          head -c 3000 /tmp/status.html
 
       - name: Parse and write JSON
         run: |
