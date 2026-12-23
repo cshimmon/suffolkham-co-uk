@@ -62,8 +62,8 @@
         { "label": "CC",      "value": "2" },
         { "label": "Network", "value": "DV Scotland Phoenix" }
       ],
-      "note": "Connection to DV Scotland Phoenix restored 23 Nov 2026. When GB7MK returns, TGs 9/2 and 840/2 will be linked between both repeaters.",
-      "noteType": "info"
+      "note": null,
+      "noteType": null
     },
     {
       "callsign": "GB7MK",
