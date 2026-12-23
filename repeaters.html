@@ -548,12 +548,11 @@ function refreshDmrTgs() {
       for (var i = 0; i < calls.length; i++) { if (calls[i].rptr === cs) { last = calls[i]; break; } }
       var lhVal = last
         ? '<span style="color:var(--cyan);font-weight:500;">'+last.call+'</span>'
-          +' <span style="color:var(--muted);font-size:11px;">TS'+last.ts+'\u00a0\u00b7\u00a0TG'+last.tg+'</span>'
         : '\u2014';
       var tr2 = document.createElement('tr');
       tr2.className = 'lh-row';
-      tr2.innerHTML = '<td style="padding-top:4px;color:var(--faint);">Last heard</td>'
-        +'<td style="padding-top:4px;font-size:12px;color:'+(last?'var(--text)':'var(--faint)')+';">'+lhVal+'</td>';
+      tr2.innerHTML = '<td style="padding-top:4px;color:var(--faint);white-space:nowrap;padding-right:12px;">Last heard</td>'
+        +'<td style="padding-top:4px;font-size:13px;color:'+(last?'var(--text)':'var(--faint)')+';">'+lhVal+'</td>';
       tbody.appendChild(tr2);
     });
   }).catch(function(){});

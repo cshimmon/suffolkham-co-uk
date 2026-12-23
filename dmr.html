@@ -366,8 +366,7 @@
       if(!lhEl)return;
       var last=null;for(var i=0;i<calls.length;i++){if(calls[i].rptr===r){last=calls[i];break;}}
       if(!last){lhEl.textContent='—';lhEl.style.color='var(--faint)';return;}
-      lhEl.innerHTML='<span style="color:var(--cyan);font-weight:500;">'+last.call+'</span>'
-        +' <span style="color:var(--muted);">TS'+last.ts+'\u00a0·\u00a0TG'+last.tg+'</span>';
+      lhEl.innerHTML='<span style="color:var(--cyan);font-weight:500;">'+last.call+'</span>';
     });
     if(!calls.length){
       tbody.innerHTML='<tr><td colspan="6" style="padding:16px 12px;text-align:center;color:var(--faint);">No recent activity</td></tr>';
