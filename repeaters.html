@@ -311,6 +311,10 @@ fetch('repeaters.json')
         </article>
       `);
     });
+    // Live TGs for DMR repeaters
+    refreshDmrTgs();
+    setInterval(refreshDmrTgs, 30000);
+
     // Band picker
     const BAND_ORDER = ['2m','4m','6m','70cm'];
     const presentBands = BAND_ORDER.filter(b => data.repeaters.some(r => r.band === b));
@@ -515,6 +519,30 @@ function copyVal(btn, val) {
       btn.style.borderColor = '';
     }, 1500);
   });
+}
+
+function refreshDmrTgs() {
+  fetch('/live-monitor.json').then(function(r){return r.json();}).then(function(data){
+    var rpts = (data && data.repeaters) || {};
+    ['GB7AL','GB7MK'].forEach(function(cs) {
+      var card = document.getElementById(cs);
+      if (!card) return;
+      var tbody = card.querySelector('.freq-table tbody');
+      if (!tbody) return;
+      var old = card.querySelector('.live-tg-row');
+      if (old) old.remove();
+      var info = rpts[cs];
+      var parts = [];
+      if (info && info.ts1) parts.push('TS1\u00a0'+info.ts1);
+      if (info && info.ts2) parts.push('TS2\u00a0'+info.ts2);
+      var val = parts.length ? parts.join('\u2003/\u2003') : '\u2014';
+      var tr = document.createElement('tr');
+      tr.className = 'live-tg-row';
+      tr.innerHTML = '<td style="padding-top:8px;color:var(--faint);border-top:1px solid var(--border);">Live TGs</td>'
+        +'<td style="padding-top:8px;font-size:12px;color:'+(parts.length?'var(--text)':'var(--faint)')+';border-top:1px solid var(--border);">'+val+'</td>';
+      tbody.appendChild(tr);
+    });
+  }).catch(function(){});
 }
 </script>
 </body>
