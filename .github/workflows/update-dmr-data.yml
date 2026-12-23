@@ -20,8 +20,6 @@ jobs:
           curl -s --max-time 10 http://dvsph-b.dvsph.net/ipsc/_monitor.html -o /tmp/monitor.html
           curl -s --max-time 10 http://dvsph-b.dvsph.net/ipsc/_status.html  -o /tmp/status.html
           echo "monitor: $(wc -c < /tmp/monitor.html) bytes  status: $(wc -c < /tmp/status.html) bytes"
-          echo "--- status.html first 3000 chars ---"
-          head -c 3000 /tmp/status.html
 
       - name: Parse and write JSON
         run: |
@@ -70,16 +68,24 @@ jobs:
               })
           print(f"Calls: {len(calls)}")
 
-          # Derive last-heard TG per repeater per timeslot from monitor data
-          # Calls are ordered most-recent-first (lowest NR = most recent)
+          # Connected TGs from _status.html LINK-STATUS table
+          # Columns: NR(0) REPEATER(1) INFO(2) ID(3) TS1(4) CQ(5) TS1-INFO(6) TS2(7) ...
+          with open('/tmp/status.html') as f:
+              sta = f.read()
+
           repeaters = {}
-          for c in calls:
-              r, ts, tg = c['rptr'], c['ts'], c['tg']
-              if r not in repeaters:
-                  repeaters[r] = {}
-              key = f'ts{ts}'
-              if key not in repeaters[r]:
-                  repeaters[r][key] = tg
+          for row in re.finditer(r'<tr class="trow">(.*?)</tr>', sta, re.DOTALL | re.IGNORECASE):
+              tds = re.findall(r'<td[^>]*>(.*?)</td>', row.group(1), re.DOTALL | re.IGNORECASE)
+              clean = [re.sub(r'<[^>]+>', '', td).strip() for td in tds]
+              if len(clean) < 8:
+                  continue
+              rptr = clean[1]
+              if rptr not in LOCAL:
+                  continue
+              ts1 = ' '.join(clean[4].split()) or None
+              ts2 = ' '.join(clean[7].split()) or None
+              repeaters[rptr] = {'ts1': ts1, 'ts2': ts2}
+              print(f"  {rptr}: TS1={ts1} TS2={ts2}")
           print(f"Repeaters: {repeaters}")
 
           result = {
