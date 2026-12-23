@@ -18,8 +18,7 @@ jobs:
       - name: Fetch pages
         run: |
           curl -s --max-time 10 http://dvsph-b.dvsph.net/ipsc/_monitor.html -o /tmp/monitor.html
-          curl -s --max-time 10 http://dvsph-b.dvsph.net/ipsc/_status.html  -o /tmp/status.html
-          echo "monitor: $(wc -c < /tmp/monitor.html) bytes  status: $(wc -c < /tmp/status.html) bytes"
+          echo "monitor: $(wc -c < /tmp/monitor.html) bytes"
 
       - name: Parse and write JSON
         run: |
@@ -68,27 +67,16 @@ jobs:
               })
           print(f"Calls: {len(calls)}")
 
-          with open('/tmp/status.html') as f:
-              sta = f.read()
-
+          # Derive last-heard TG per repeater per timeslot from monitor data
+          # Calls are ordered most-recent-first (lowest NR = most recent)
           repeaters = {}
-          rows = re.findall(r'<tr>(.*?)</tr>', sta, re.DOTALL | re.IGNORECASE)
-          print(f"Status rows found: {len(rows)}")
-          for row in rows:
-              tds = re.findall(r'<td[^>]*>(.*?)</td>', row, re.DOTALL | re.IGNORECASE)
-              clean = [re.sub(r'<[^>]+>', '', td).strip() for td in tds]
-              if not clean:
-                  continue
-              print(f"  row: {clean[:8]}")
-              rptr = next((v for v in clean if v in LOCAL), None)
-              if not rptr:
-                  continue
-              idx = clean.index(rptr)
-              nums = [v for v in clean[idx+1:] if re.match(r'^\d+$', v)]
-              print(f"  → {rptr} nums after callsign: {nums}")
-              ts1 = nums[0] if len(nums) > 0 and nums[0] != '0' else None
-              ts2 = nums[1] if len(nums) > 1 and nums[1] != '0' else None
-              repeaters[rptr] = {'ts1': ts1, 'ts2': ts2}
+          for c in calls:
+              r, ts, tg = c['rptr'], c['ts'], c['tg']
+              if r not in repeaters:
+                  repeaters[r] = {}
+              key = f'ts{ts}'
+              if key not in repeaters[r]:
+                  repeaters[r][key] = tg
           print(f"Repeaters: {repeaters}")
 
           result = {
