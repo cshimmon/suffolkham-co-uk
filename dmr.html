@@ -161,6 +161,34 @@
     <div style="background:var(--bg2); border:1px solid var(--border); border-radius:8px; padding:1rem 1.25rem; font-size:13px; color:var(--muted); line-height:1.65;">
       Common talkgroups on both repeaters: <strong style="color:var(--text);">TG9</strong> (local), <strong style="color:var(--text);">TG235</strong> (UK), <strong style="color:var(--text);">TG91</strong> (Worldwide). Always listen before transmitting. More information at <a href="https://www.dvscotland.co.uk" target="_blank" rel="noopener" style="color:var(--cyan);">dvscotland.co.uk</a>.
     </div>
+
+    <div style="margin-top:1.5rem;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="dmr-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--faint);flex-shrink:0;"></span>
+          <span style="font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;">Live Activity</span>
+        </div>
+        <span id="dmr-updated" style="font-family:var(--mono);font-size:11px;color:var(--faint);"></span>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;overflow:hidden;">
+        <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px;">
+          <thead>
+            <tr style="background:var(--bg3);">
+              <th style="padding:7px 12px;text-align:left;color:var(--faint);font-weight:500;white-space:nowrap;">Time</th>
+              <th style="padding:7px 12px;text-align:left;color:var(--faint);font-weight:500;">Callsign</th>
+              <th style="padding:7px 12px;text-align:left;color:var(--faint);font-weight:500;">Via</th>
+              <th style="padding:7px 12px;text-align:center;color:var(--faint);font-weight:500;">TS</th>
+              <th style="padding:7px 12px;text-align:left;color:var(--faint);font-weight:500;">TG</th>
+              <th style="padding:7px 12px;text-align:right;color:var(--faint);font-weight:500;">Dur</th>
+            </tr>
+          </thead>
+          <tbody id="dmr-tbody">
+            <tr><td colspan="6" style="padding:16px 12px;text-align:center;color:var(--faint);">Loading&hellip;</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:11px;color:var(--faint);margin-top:6px;margin-bottom:0;">Phoenix Network &middot; GB7AL &amp; GB7MK &middot; refreshes every 30s</p>
+    </div>
   </div>
 
   <hr class="divider">
@@ -298,6 +326,44 @@
   <p>Site by <a href="https://www.qrz.com/db/M9XCN" target="_blank" rel="noopener">M9XCN</a> &nbsp;&middot;&nbsp; <a href="about">About</a></p>
 </footer>
 
+<script>
+(function(){
+  var tbody=document.getElementById('dmr-tbody');
+  var updEl=document.getElementById('dmr-updated');
+  var dot=document.getElementById('dmr-dot');
+  function fmtTime(t){var m=t.match(/(\d{2}:\d{2}):\d{2}$/);return m?m[1]:t;}
+  function fmtDur(s){s=parseFloat(s);return s<60?Math.round(s)+'s':Math.floor(s/60)+'m '+Math.round(s%60)+'s';}
+  function fmtAgo(iso){var d=Math.floor((Date.now()-new Date(iso))/1000);if(d<60)return 'just now';if(d<3600)return Math.floor(d/60)+'m ago';return Math.floor(d/3600)+'h ago';}
+  function render(data){
+    if(!data||data.error||!data.calls){
+      tbody.innerHTML='<tr><td colspan="6" style="padding:16px 12px;text-align:center;color:var(--faint);">Data unavailable</td></tr>';
+      dot.style.background='var(--faint)';return;
+    }
+    updEl.textContent='updated '+fmtAgo(data.updated);
+    if(!data.calls.length){
+      tbody.innerHTML='<tr><td colspan="6" style="padding:16px 12px;text-align:center;color:var(--faint);">No recent activity on GB7AL or GB7MK</td></tr>';
+      dot.style.background='var(--faint)';return;
+    }
+    dot.style.background='var(--green)';
+    tbody.innerHTML=data.calls.slice(0,12).map(function(c){return'<tr style="border-top:1px solid var(--border);">'+
+      '<td style="padding:6px 12px;color:var(--muted);white-space:nowrap;">'+fmtTime(c.time)+'</td>'+
+      '<td style="padding:6px 12px;color:var(--cyan);font-weight:600;">'+c.call+'</td>'+
+      '<td style="padding:6px 12px;color:var(--text);">'+c.rptr+'</td>'+
+      '<td style="padding:6px 12px;text-align:center;color:var(--faint);">'+c.ts+'</td>'+
+      '<td style="padding:6px 12px;color:var(--muted);">'+c.tg+'</td>'+
+      '<td style="padding:6px 12px;text-align:right;color:var(--faint);">'+fmtDur(c.sec)+'</td>'+
+      '</tr>';}).join('');
+  }
+  function refresh(){
+    fetch('/api/live-monitor').then(function(r){return r.json();}).then(render).catch(function(){
+      tbody.innerHTML='<tr><td colspan="6" style="padding:16px 12px;text-align:center;color:var(--faint);">Offline</td></tr>';
+      dot.style.background='var(--faint)';
+    });
+  }
+  refresh();
+  setInterval(refresh,30000);
+})();
+</script>
 <script src="nav.js"></script>
 </body>
 </html>
