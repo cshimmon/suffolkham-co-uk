@@ -355,7 +355,7 @@
       '</tr>';}).join('');
   }
   function refresh(){
-    fetch('/api/live-monitor').then(function(r){return r.json();}).then(render).catch(function(){
+    fetch('https://raw.githubusercontent.com/cshimmon/suffolkham-co-uk/data/live-monitor.json').then(function(r){return r.json();}).then(render).catch(function(){
       tbody.innerHTML='<tr><td colspan="6" style="padding:16px 12px;text-align:center;color:var(--faint);">Offline</td></tr>';
       dot.style.background='var(--faint)';
     });

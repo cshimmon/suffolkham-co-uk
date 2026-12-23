@@ -1,0 +1,86 @@
+name: Update DMR live data
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch and parse monitor data
+        run: |
+          echo "Fetching _monitor.html..."
+          curl -v --max-time 10 http://dvsph-b.dvsph.net/ipsc/_monitor.html -o monitor.html
+          echo "--- first 200 chars ---"
+          head -c 200 monitor.html
+
+      - name: Parse and write JSON
+        run: |
+          python3 << 'EOF'
+          import re, json, datetime
+
+          with open('monitor.html') as f:
+              html = f.read()
+
+          LOCAL = {'GB7AL', 'GB7MK'}
+          ROW_RE = re.compile(
+              r'<tr><td>(\d+)</td>'
+              r'<td>([^<]*)</td>'  # hw
+              r'<td>([^<]*)</td>'  # time
+              r'<td>([^<]*)</td>'  # sec
+              r'<td>([^<]*)</td>'  # rptr id
+              r'<td>([^<]*)</td>'  # rptr call
+              r'<td>([^<]*)</td>'  # dmr id
+              r'<td>([^<]*)</td>'  # call
+              r'<td>([^<]*)</td>'  # alias
+              r'<td>([^<]*)</td>'  # ts
+              r'<td>([^<]*)</td>'  # tg
+              r'<td>([^<]*)</td>'  # ber
+              r'<td>([^<]*)</td>'  # rssi
+              r'<td>([^<]*)</td>'  # floor
+              r'</tr>'
+          )
+
+          calls = []
+          for m in ROW_RE.finditer(html):
+              rptr = m.group(6).strip()
+              if rptr not in LOCAL:
+                  continue
+              call = m.group(8).strip()
+              if not call:
+                  continue
+              calls.append({
+                  'nr':    int(m.group(1)),
+                  'time':  re.sub(r'\s+', ' ', m.group(3).strip()),
+                  'sec':   float(m.group(4).strip()),
+                  'rptr':  rptr,
+                  'dmrid': m.group(7).strip(),
+                  'call':  call,
+                  'ts':    int(m.group(10).strip()),
+                  'tg':    m.group(11).strip(),
+              })
+
+          result = {
+              'updated': datetime.datetime.utcnow().isoformat() + 'Z',
+              'calls':   calls,
+          }
+
+          with open('live-monitor.json', 'w') as f:
+              json.dump(result, f)
+
+          print(f"Parsed {len(calls)} local calls")
+          EOF
+
+      - name: Publish to data branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git init
+          git checkout --orphan data
+          git add live-monitor.json
+          git commit -m "chore: update DMR live data"
+          git remote add origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}
+          git push --force origin data
