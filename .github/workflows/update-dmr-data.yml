@@ -10,22 +10,23 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - name: Fetch and parse monitor data
+      - name: Fetch pages
         run: |
-          echo "Fetching _monitor.html..."
-          curl -v --max-time 10 http://dvsph-b.dvsph.net/ipsc/_monitor.html -o monitor.html
-          echo "--- first 200 chars ---"
-          head -c 200 monitor.html
+          curl -s --max-time 10 http://dvsph-b.dvsph.net/ipsc/_monitor.html -o monitor.html
+          curl -s --max-time 10 http://dvsph-b.dvsph.net/ipsc/_status.html  -o status.html
+          echo "monitor: $(wc -c < monitor.html) bytes  status: $(wc -c < status.html) bytes"
 
       - name: Parse and write JSON
         run: |
           python3 << 'EOF'
           import re, json, datetime
 
-          with open('monitor.html') as f:
-              html = f.read()
-
           LOCAL = {'GB7AL', 'GB7MK'}
+
+          # --- last-heard calls from _monitor.html ---
+          with open('monitor.html') as f:
+              mon = f.read()
+
           ROW_RE = re.compile(
               r'<tr><td>(\d+)</td>'
               r'<td>([^<]*)</td>'  # hw
@@ -43,9 +44,8 @@ jobs:
               r'<td>([^<]*)</td>'  # floor
               r'</tr>'
           )
-
           calls = []
-          for m in ROW_RE.finditer(html):
+          for m in ROW_RE.finditer(mon):
               rptr = m.group(6).strip()
               if rptr not in LOCAL:
                   continue
@@ -62,16 +62,36 @@ jobs:
                   'ts':    int(m.group(10).strip()),
                   'tg':    m.group(11).strip(),
               })
+          print(f"Calls: {len(calls)}")
+
+          # --- connected talkgroups from _status.html ---
+          with open('status.html') as f:
+              sta = f.read()
+
+          repeaters = {}
+          rows = re.findall(r'<tr>(.*?)</tr>', sta, re.DOTALL | re.IGNORECASE)
+          for row in rows:
+              tds = re.findall(r'<td[^>]*>(.*?)</td>', row, re.DOTALL | re.IGNORECASE)
+              clean = [re.sub(r'<[^>]+>', '', td).strip() for td in tds]
+              rptr = next((v for v in clean if v in LOCAL), None)
+              if not rptr:
+                  continue
+              idx = clean.index(rptr)
+              # TG values are numeric fields after the callsign; 0 means unlinked
+              nums = [v for v in clean[idx+1:] if re.match(r'^\d+$', v)]
+              print(f"  {rptr} raw cols: {clean}")
+              ts1 = nums[0] if len(nums) > 0 and nums[0] != '0' else None
+              ts2 = nums[1] if len(nums) > 1 and nums[1] != '0' else None
+              repeaters[rptr] = {'ts1': ts1, 'ts2': ts2}
+          print(f"Repeaters: {repeaters}")
 
           result = {
-              'updated': datetime.datetime.utcnow().isoformat() + 'Z',
-              'calls':   calls,
+              'updated':   datetime.datetime.utcnow().isoformat() + 'Z',
+              'calls':     calls,
+              'repeaters': repeaters,
           }
-
           with open('live-monitor.json', 'w') as f:
               json.dump(result, f)
-
-          print(f"Parsed {len(calls)} local calls")
           EOF
 
       - name: Publish to data branch
