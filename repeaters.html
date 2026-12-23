@@ -524,6 +524,7 @@ function copyVal(btn, val) {
 function refreshDmrTgs() {
   fetch('/live-monitor.json').then(function(r){return r.json();}).then(function(data){
     var rpts = (data && data.repeaters) || {};
+    var calls = (data && data.calls) || [];
     ['GB7AL','GB7MK'].forEach(function(cs) {
       var card = document.getElementById(cs);
       if (!card) return;
@@ -531,6 +532,8 @@ function refreshDmrTgs() {
       if (!tbody) return;
       var old = card.querySelector('.live-tg-row');
       if (old) old.remove();
+      var old2 = card.querySelector('.lh-row');
+      if (old2) old2.remove();
       var info = rpts[cs];
       var parts = [];
       if (info && info.ts1) parts.push('TS1\u00a0'+info.ts1);
@@ -541,6 +544,17 @@ function refreshDmrTgs() {
       tr.innerHTML = '<td style="padding-top:8px;color:var(--faint);border-top:1px solid var(--border);">Live TGs</td>'
         +'<td style="padding-top:8px;font-size:12px;color:'+(parts.length?'var(--text)':'var(--faint)')+';border-top:1px solid var(--border);">'+val+'</td>';
       tbody.appendChild(tr);
+      var last = null;
+      for (var i = 0; i < calls.length; i++) { if (calls[i].rptr === cs) { last = calls[i]; break; } }
+      var lhVal = last
+        ? '<span style="color:var(--cyan);font-weight:500;">'+last.call+'</span>'
+          +' <span style="color:var(--muted);font-size:11px;">TS'+last.ts+'\u00a0\u00b7\u00a0TG'+last.tg+'</span>'
+        : '\u2014';
+      var tr2 = document.createElement('tr');
+      tr2.className = 'lh-row';
+      tr2.innerHTML = '<td style="padding-top:4px;color:var(--faint);">Last heard</td>'
+        +'<td style="padding-top:4px;font-size:12px;color:'+(last?'var(--text)':'var(--faint)')+';">'+lhVal+'</td>';
+      tbody.appendChild(tr2);
     });
   }).catch(function(){});
 }
