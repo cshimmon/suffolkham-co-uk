@@ -73,15 +73,19 @@ jobs:
 
           repeaters = {}
           rows = re.findall(r'<tr>(.*?)</tr>', sta, re.DOTALL | re.IGNORECASE)
+          print(f"Status rows found: {len(rows)}")
           for row in rows:
               tds = re.findall(r'<td[^>]*>(.*?)</td>', row, re.DOTALL | re.IGNORECASE)
               clean = [re.sub(r'<[^>]+>', '', td).strip() for td in tds]
+              if not clean:
+                  continue
+              print(f"  row: {clean[:8]}")
               rptr = next((v for v in clean if v in LOCAL), None)
               if not rptr:
                   continue
               idx = clean.index(rptr)
               nums = [v for v in clean[idx+1:] if re.match(r'^\d+$', v)]
-              print(f"  {rptr} raw cols: {clean}")
+              print(f"  → {rptr} nums after callsign: {nums}")
               ts1 = nums[0] if len(nums) > 0 and nums[0] != '0' else None
               ts2 = nums[1] if len(nums) > 1 and nums[1] != '0' else None
               repeaters[rptr] = {'ts1': ts1, 'ts2': ts2}
