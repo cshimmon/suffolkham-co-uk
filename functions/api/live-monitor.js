@@ -29,6 +29,7 @@ export async function onRequest() {
     const res = await fetch('http://dvsph-b.dvsph.net/ipsc/_monitor.html', {
       headers: { 'User-Agent': 'SuffolkHam/1.0 (+https://suffolkham.co.uk)' },
       cf: { cacheTtl: 30, cacheEverything: true },
+      signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) throw new Error(`upstream ${res.status}`);
     const html = await res.text();
