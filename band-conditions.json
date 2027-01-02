@@ -1,12 +1,12 @@
 {
-  "updated": "2027-01-02 04:28 UTC",
+  "updated": "2027-01-02 14:59 UTC",
   "sfi": "112",
-  "sunspots": "75",
+  "sunspots": "54",
   "bands": [
     {
       "name": "80m-40m",
-      "day": "Poor",
-      "night": "Fair"
+      "day": "Fair",
+      "night": "Good"
     },
     {
       "name": "30m-20m",
